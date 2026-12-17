@@ -3,8 +3,8 @@
 **Öğrenci Adı:** İsmail Gül
 **Öğrenci No:** 24010903026
 **Tarih:** 17 Aralık 2026
-**Kısım 1 Repo URL (BankAccount):** (GitHub repo linkinizi buraya yazın)
-**Kısım 2 Repo URL (Selenium + Cucumber):** (Kısım 2 repo linkinizi buraya yazın)
+**Kısım 1 Repo URL (BankAccount):** https://github.com/ismailgul1657-boop/bil002-bankaccount-api.git
+**Kısım 2 Repo URL (Selenium + Cucumber):** 
 
 > Bu rapor **tek bir PDF** olarak **BYS üzerinden** teslim edilir (son tarih: **18 Aralık 2026 Cuma**; dosya adı: `24010903026_IsmailGul_BIL002.pdf`).
 
@@ -142,4 +142,8 @@ Birim ve entegrasyon testleriyle iş kuralı hataları (limit, durum geçişi, f
 
 # KISIM 2 — Selenium + Cucumber (Web Otomasyonu)
 
-*(Kısım 2 ayrı repo tamamlandığında bu bölüm güncellenecektir.)*
+- **Repo URL:** 
+- **Hedef Uygulama:** `https://www.saucedemo.com`
+- **Mimari ve Tasarım:** Page Object Model (`LoginPage`, `InventoryPage`), `WebDriverWait` (explicit wait), JUnit 5 + Cucumber-JVM.
+- **Kapsam:** 2 feature dosyası (`giris.feature`, `sepet.feature`) ve toplam 7 senaryo (geçerli giriş, 3 örnekli `Scenario Outline` ile geçersiz/kilitli/boş giriş, sepete ürün ekleme, sepette ürün doğrulama, sepetten çıkarma).
+- **Çalıştırma ve Sonuç:** `mvn test` komutu tüm senaryoları başarıyla tamamlamıştır (`BUILD SUCCESS`).
