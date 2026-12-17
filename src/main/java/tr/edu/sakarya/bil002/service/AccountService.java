@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tr.edu.sakarya.bil002.dto.AccountSummary;
 import tr.edu.sakarya.bil002.exception.AccountNotFoundException;
 import tr.edu.sakarya.bil002.exception.InsufficientBalanceException;
 import tr.edu.sakarya.bil002.exception.InvalidAccountStateException;
@@ -16,6 +17,7 @@ import tr.edu.sakarya.bil002.exception.LimitExceededException;
 import tr.edu.sakarya.bil002.model.Account;
 import tr.edu.sakarya.bil002.model.AccountStatus;
 import tr.edu.sakarya.bil002.model.Transaction;
+import tr.edu.sakarya.bil002.model.TransactionStatus;
 import tr.edu.sakarya.bil002.model.TransactionType;
 import tr.edu.sakarya.bil002.repository.AccountRepository;
 
@@ -181,6 +183,23 @@ public class AccountService {
     public List<Transaction> getTransactionHistory(String accountNumber) {
         getAccount(accountNumber);
         return transactionService.getHistory(accountNumber);
+    }
+
+    @Transactional(readOnly = true)
+    public AccountSummary getAccountSummary(String accountNumber) {
+        getAccount(accountNumber);
+        List<Transaction> transactions = transactionService.getHistory(accountNumber);
+        double totalDeposited = transactions.stream()
+                .filter(t -> t.getType() == TransactionType.DEPOSIT
+                        && t.getStatus() == TransactionStatus.SUCCESS)
+                .mapToDouble(Transaction::getAmount)
+                .sum();
+        double totalWithdrawn = transactions.stream()
+                .filter(t -> t.getType() == TransactionType.WITHDRAWAL
+                        && t.getStatus() == TransactionStatus.SUCCESS)
+                .mapToDouble(Transaction::getAmount)
+                .sum();
+        return new AccountSummary(accountNumber, totalDeposited, totalWithdrawn, transactions.size());
     }
 
     private void requireActive(Account account) {
