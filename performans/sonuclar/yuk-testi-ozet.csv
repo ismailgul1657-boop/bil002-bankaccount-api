@@ -1,0 +1,3 @@
+﻿"Senaryo","Kullanici","Istek","Basarili","OrtMs","P90Ms","RPS","HataYuzde"
+"Eszamanli Deposit (50 thread)","50","200","199","536,3","596,6","9,83","0,5"
+"Eszamanli Transfer (20 thread)","20","100","84","501,7","388,5","5","16"
